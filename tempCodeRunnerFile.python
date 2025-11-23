@@ -1,0 +1,71 @@
+from mysql_dao import MySQLDAO
+
+def menu():
+    print("\n=== MENU ===")
+    print("1. Ajouter un produit")
+    print("2. Lister produits")
+    print("3. Modifier prix")
+    print("4. Ajouter un client")
+    print("5. Lister clients")
+    print("6. Rechercher client par email")
+    print("0. Quitter")
+
+# Connexion MySQL
+try:
+    dao = MySQLDAO()
+    print("Connexion à MySQL réussie !")
+except Exception as e:
+    print("Erreur de connexion MySQL :", e)
+    exit()
+
+while True:
+    menu()
+    choix = input("Choix : ")
+
+    if choix == "1":
+        nom = input("Nom produit : ")
+        prix = float(input("Prix : "))
+        dao.ajouter_produit(nom, prix)
+
+    elif choix == "2":
+        produits = dao.lister_produits()
+        if produits:
+            for p in produits:
+                print(p)
+        else:
+            print("Aucun produit trouvé.")
+
+    elif choix == "3":
+        idp = int(input("ID produit : "))
+        new = float(input("Nouveau prix : "))
+        dao.modifier_prix(idp, new)
+        print("Prix mis à jour.")
+
+    elif choix == "4":
+        nom = input("Nom client : ")
+        email = input("Email : ")
+        dao.ajouter_client(nom, email)
+        print("Client ajouté.")
+
+    elif choix == "5":
+        clients = dao.lister_clients()
+        if clients:
+            for c in clients:
+                print(c)
+        else:
+            print("Aucun client trouvé.")
+
+    elif choix == "6":
+        email = input("Email : ")
+        cli = dao.rechercher_client_email(email)
+        if cli:
+            print(cli)
+        else:
+            print("Client introuvable.")
+
+    elif choix == "0":
+        print("Au revoir !")
+        break
+
+    else:
+        print("Choix invalide !")
